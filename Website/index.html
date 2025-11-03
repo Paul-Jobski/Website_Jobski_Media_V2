@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jobski Media – Dein Moment, Unsere Vision</title>
+
+  <!-- Tailwind via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Reusable gradient button */
+    .btn-gradient {
+      background: linear-gradient(90deg, #3b82f6, #06b6d4);
+      transition: transform .25s ease, box-shadow .25s ease, background-position .6s ease;
+      background-size: 200% 100%;
+      background-position: left center;
+    }
+    .btn-gradient:hover {
+      transform: translateY(-1px) scale(1.02);
+      box-shadow: 0 10px 25px rgba(0,0,0,.25);
+      background-position: right center;
+    }
+    /* Reveal-on-scroll animation */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+    /* "Weitere Projekte" container animation */
+    .collapsible {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height .6s ease, opacity .6s ease;
+    }
+    .collapsible.open { max-height: 2000px; opacity: 1; }
+    /* Card hover lift */
+    .lift { transition: transform .25s ease, box-shadow .25s ease; }
+    .lift:hover { transform: translateY(-6px); box-shadow: 0 12px 28px rgba(0,0,0,.25); }
+    /* Cookie banner */
+    .cookie-banner { backdrop-filter: saturate(120%) blur(6px); }
+
+    /* --- Added minimal styles for social icon hover color + scale (non-layout-changing) --- */
+    .social-icon svg { transition: transform .25s ease, color .25s ease; }
+    a[data-social="instagram"]:hover .social-icon svg { transform: scale(1.15); color: #E1306C; }
+    a[data-social="youtube"]:hover .social-icon svg { transform: scale(1.15); color: #FF0000; }
+
+  </style>
+</head>
+
+<body class="bg-neutral-950 text-white selection:bg-cyan-500 selection:text-white">
+  <!-- HERO -->
+  <header class="min-h-screen flex flex-col justify-center items-center text-center px-6 bg-gradient-to-br from-neutral-900 to-neutral-800">
+    <h2 class="reveal text-xl md:text-2xl font-semibold mb-3 tracking-wide">Jobski Media</h2>
+    <h1 class="reveal text-4xl md:text-5xl font-extrabold mb-6">Dein Moment – Unsere Vision</h1>
+
+    <p class="reveal mb-3 text-neutral-300 text-lg font-medium">Showreel</p>
+    <!-- Showreel: minimal smaller (max-w ~60rem) - YouTube embed placeholder -->
+    <div class="reveal w-full max-w-[60rem] aspect-video rounded-2xl bg-neutral-800/80 border border-neutral-700 relative overflow-hidden shadow-inner mb-8">
+      <!-- YT SHOWREEL: Ersetze VIDEO_ID_SHOWREEL mit deiner YouTube-ID -->
+      <iframe
+        class="absolute inset-0 w-full h-full rounded-2xl"
+        src="https://www.youtube.com/embed/VIDEO_ID_SHOWREEL"
+        title="Showreel"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+      ></iframe>
+    </div>
+
+    <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})"
+            class="reveal btn-gradient rounded-2xl text-white px-6 py-3 md:px-8 md:py-4 font-semibold shadow-lg">
+      Projekt anfragen
+    </button>
+  </header>
+
+  <!-- ÜBER MICH -->
+  <section class="py-20 px-6 md:px-12 flex flex-col md:flex-row items-center gap-10 max-w-5xl mx-auto">
+    <img src="Portrait.jpg" alt="Portrait von Paul Jobski"
+         class="reveal rounded-full shadow-2xl w-44 h-44 md:w-60 md:h-60 object-cover">
+    <div class="reveal">
+      <h3 class="text-3xl font-bold mb-4">Über mich</h3>
+      <p class="text-neutral-300 leading-relaxed mb-6">
+        Hey, ich bin Paul Jobski – Videograf mit Leidenschaft für bewegte Bilder.
+        Mit meiner Firma <span class="font-semibold">Jobski Media</span> helfe ich Unternehmen
+        und Privatkunden dabei, ihre Geschichten in hochwertigen Videos festzuhalten.
+      </p>
+      <div class="flex space-x-4 mt-2">
+        <a data-social="instagram" href="https://www.instagram.com/jobski.media/" target="_blank" rel="noreferrer"
+           class="p-2 rounded-full bg-neutral-800 hover:bg-neutral-700 transition-colors">
+          <i data-lucide="instagram" class="w-6 h-6 social-icon"></i>
+        </a>
+        <a data-social="youtube" href="https://www.youtube.com/@jobski_media" target="_blank" rel="noreferrer"
+           class="p-2 rounded-full bg-neutral-800 hover:bg-neutral-700 transition-colors">
+          <i data-lucide="youtube" class="w-6 h-6 social-icon"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJEKTE -->
+  <section class="py-20 px-6 md:px-12">
+    <h3 class="reveal text-3xl font-bold text-center mb-12">Aktuelle Projekte</h3>
+    <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+      <div class="reveal lift rounded-2xl overflow-hidden bg-neutral-900 border border-neutral-800">
+        <div class="w-full aspect-video bg-neutral-800 relative overflow-hidden">
+          <!-- YT PROJEKT 1 -->
+          <iframe
+            class="absolute inset-0 w-full h-full"
+            src="https://www.youtube.com/embed/xtZdzzMavYU"
+            title="Projekt 1"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div class="p-4">
+          <h4 class="font-semibold mb-1">Imagefilm für die Gadebuscher Wohnungsgenossenschaft</h4>
+          <p class="text-sm text-neutral-400">Imagefilm</p>
+        </div>
+      </div>
+      <div class="reveal lift rounded-2xl overflow-hidden bg-neutral-900 border border-neutral-800">
+        <div class="w-full aspect-video bg-neutral-800 relative overflow-hidden">
+          <!-- YT PROJEKT 2 -->
+          <iframe
+            class="absolute inset-0 w-full h-full"
+            src="https://www.youtube.com/embed/VIDEO_ID_PROJ2"
+            title="Projekt 2"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div class="p-4">
+          <h4 class="font-semibold mb-1">Sommerschlacht 2025</h4>
+          <p class="text-sm text-neutral-400">Festival Aftermovie</p>
+        </div>
+      </div>
+      <div class="reveal lift rounded-2xl overflow-hidden bg-neutral-900 border border-neutral-800">
+        <div class="w-full aspect-video bg-neutral-800 relative overflow-hidden">
+          <!-- YT PROJEKT 3 -->
+          <iframe
+            class="absolute inset-0 w-full h-full"
+            src="https://www.youtube.com/embed/ZANbSvROOUg"
+            title="Projekt 3"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div class="p-4">
+          <h4 class="font-semibold mb-1">KTM EXC 125 | Bike Edit </h4>
+          <p class="text-sm text-neutral-400">Automotive</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Expand more projects -->
+    <div class="text-center mt-8">
+      <button id="toggleMore" class="btn-gradient rounded-full text-white px-6 py-3 font-semibold inline-flex items-center">
+        <span id="toggleLabel">Weitere Projekte anzeigen</span>
+        <svg id="chev" class="ml-2 w-5 h-5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 9l6 6 6-6"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div id="moreWrapper" class="collapsible mt-8">
+      <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <div class="lift rounded-2xl overflow-hidden bg-neutral-900 border border-neutral-800">
+          <div class="w-full aspect-video bg-neutral-800 relative overflow-hidden">
+            <!-- YT PROJEKT 4 -->
+            <iframe
+              class="absolute inset-0 w-full h-full"
+              src="https://www.youtube.com/embed/P1K7sbj-kws"
+              title="Projekt 4"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="p-4">
+            <h4 class="font-semibold mb-1">Recht? Logisch! | ADAC</h4>
+            <p class="text-sm text-neutral-400">Youtube Format</p>
+          </div>
+        </div>
+        <div class="lift rounded-2xl overflow-hidden bg-neutral-900 border border-neutral-800">
+          <div class="w-full aspect-video bg-neutral-800 relative overflow-hidden">
+            <!-- YT PROJEKT 5 -->
+            <iframe
+              class="absolute inset-0 w-full h-full"
+              src="https://www.youtube.com/embed/KcTmfhNdTRU"
+              title="Projekt 5"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="p-4">
+            <h4 class="font-semibold mb-1">Carmeet 300 PS+ | Kein Tempolimit</h4>
+            <p class="text-sm text-neutral-400">Event Aftermovie, Automotive</p>
+          </div>
+        </div>
+        <div class="lift rounded-2xl overflow-hidden bg-neutral-900 border border-neutral-800">
+          <div class="w-full aspect-video bg-neutral-800 relative overflow-hidden">
+            <!-- YT PROJEKT 6 -->
+            <iframe
+              class="absolute inset-0 w-full h-full"
+              src="https://www.youtube.com/embed/dbPbnZLee6o"
+              title="Projekt 6"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="p-4">
+            <h4 class="font-semibold mb-1">Wasted in Jarmen 2025 | Greifswald TV</h4>
+            <p class="text-sm text-neutral-400">Fernsehbeitrag</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAKETE -->
+  <section class="py-20 px-6 md:px-12 bg-gradient-to-br from-neutral-900 to-neutral-800">
+    <h3 class="reveal text-3xl font-bold text-center mb-12">Pakete</h3>
+    <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+      <div class="reveal lift rounded-2xl p-6 bg-neutral-950 border border-neutral-800">
+        <h4 class="text-xl font-bold mb-2">Social Media Content</h4>
+        <p class="text-neutral-400 mb-4">Kurzvideos, Reels & Content für Instagram, TikTok und Co.</p>
+        <p class="text-3xl font-extrabold mb-6">300€ – 800€</p>
+        <ul class="mb-6 space-y-1 text-sm text-neutral-300">
+          <li>• Vom Script bis zum fertigen Video</li>
+          <li>• Optimiert für Social Media</li>
+          <li>• Garantierter Erfolg</li>
+        </ul>
+        <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})"
+                class="btn-gradient w-full rounded-xl px-4 py-3 font-semibold">Anfragen</button>
+      </div>
+
+      <div class="reveal lift rounded-2xl p-6 bg-neutral-950 border border-cyan-500">
+        <h4 class="text-xl font-bold mb-2">Veranstaltungs-Videografie</h4>
+        <p class="text-neutral-400 mb-4">Aftermovies, Hochzeiten, Festivals und weitere Events – Emotionen in Szene gesetzt.</p>
+        <p class="text-3xl font-extrabold mb-6">700€ – 2000€</p>
+        <ul class="mb-6 space-y-1 text-sm text-neutral-300">
+          <li>• Eventbegleitungen</li>
+          <li>• Emotionale Highlights</li>
+          <li>• Individuelle Konzepte</li>
+        </ul>
+        <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})"
+                class="btn-gradient w-full rounded-xl px-4 py-3 font-semibold">Anfragen</button>
+      </div>
+
+      <div class="reveal lift rounded-2xl p-6 bg-neutral-950 border border-neutral-800">
+        <h4 class="text-xl font-bold mb-2">Individuelle Projekte</h4>
+        <p class="text-neutral-400 mb-4">Maßgeschneiderte Produktionen – z.B. Automotive, Vlogs, YouTube-Formate uvm.</p>
+        <p class="text-3xl font-extrabold mb-6">auf Anfrage</p>
+        <ul class="mb-6 space-y-1 text-sm text-neutral-300">
+          <li>• Flexible Laufzeit</li>
+          <li>• Deine Idee professionell umgesetzt</li>
+          <li>• Persönliche Beratung</li>
+        </ul>
+        <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})"
+                class="btn-gradient w-full rounded-xl px-4 py-3 font-semibold">Anfragen</button>
+      </div>
+    </div>
+    <p class="reveal text-center mt-12 text-lg font-medium">Dir gefällt was du siehst? Dann lass uns bei einem kostenlosen Erstgespräch über dein Projekt reden!</p>
+  </section>
+
+  <!-- KONTAKT -->
+  <section id="contact" class="py-20 px-6 md:px-12 max-w-3xl mx-auto">
+    <h3 class="reveal text-3xl font-bold text-center mb-8">Kontakt</h3>
+
+    <!-- ===== Netlify-ready form (REPLACED the previous non-netlify form) ===== -->
+    <form name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" class="reveal space-y-4">
+      <!-- Netlify form name (required) -->
+      <input type="hidden" name="form-name" value="contact" />
+
+      <!-- Honeypot (visible only to bots) -->
+      <p class="hidden"><label>Wenn du ein Mensch bist, lass dieses Feld leer: <input name="bot-field" /></label></p>
+
+      <!-- Visible fields (same classes as before) -->
+      <input type="text" name="name" placeholder="Dein Name" class="w-full p-3 rounded-lg border border-neutral-700 bg-neutral-900/60" required />
+      <input type="email" name="email" placeholder="Deine Email" class="w-full p-3 rounded-lg border border-neutral-700 bg-neutral-900/60" required />
+      <textarea name="message" placeholder="Deine Nachricht" rows="5" class="w-full p-3 rounded-lg border border-neutral-700 bg-neutral-900/60" required></textarea>
+
+      <button type="submit" class="btn-gradient w-full rounded-xl px-4 py-3 font-semibold">Absenden</button>
+    </form>
+
+    <div class="reveal text-center mt-6 space-y-2">
+      <p>Oder direkt per Mail: <a href="mailto:kontakt@jobski-media.de" class="underline">Kontakt@Jobski-Media.de</a></p>
+    </div>
+  </section>
+
+  <!-- IMPRESSUM -->
+  <section id="impressum" class="py-20 px-6 md:px-12 max-w-4xl mx-auto text-center">
+    <h3 class="reveal text-2xl font-bold mb-4">Impressum</h3>
+    <p class="reveal">Angaben gemäß § 5 TMG</p>
+    <p class="reveal mt-2">Paul Jobski – Jobski Media<br/>Kleine Klosterkoppel 19<br/>23562 Lübeck</p>
+    <p class="reveal mt-2">Kontakt: <a href="mailto:kontakt@jobskimedia.de" class="underline">Kontakt@Jobski-Media.de</a></p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-12 text-center text-sm text-neutral-400">
+    <div class="space-y-2">
+      <span>© <span id="yr"></span> Paul Jobski – Jobski Media</span>
+      <div>
+        <button onclick="document.getElementById('impressum').scrollIntoView({behavior:'smooth'})"
+                class="underline hover:text-white mx-2">Impressum</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- COOKIE BANNER -->
+  <div id="cookie" class="hidden fixed bottom-0 inset-x-0 cookie-banner bg-neutral-900/90 text-white p-4 flex flex-col md:flex-row items-center justify-between z-50">
+    <p class="mb-2 md:mb-0">Diese Website verwendet Cookies, um dir ein bestmögliches Erlebnis zu bieten.</p>
+    <button id="cookie-ok" class="btn-gradient rounded-lg px-4 py-2 font-semibold">Okay</button>
+  </div>
+
+  <script>
+    // Icons
+    lucide.createIcons();
+
+    // Year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }});
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    // Toggle more projects
+    const toggle = document.getElementById('toggleMore');
+    const wrapper = document.getElementById('moreWrapper');
+    const label = document.getElementById('toggleLabel');
+    const chev = document.getElementById('chev');
+    if (toggle) {
+      toggle.addEventListener('click', ()=>{
+        const opening = !wrapper.classList.contains('open');
+        wrapper.classList.toggle('open');
+        label.textContent = opening ? 'Weniger Projekte anzeigen' : 'Weitere Projekte anzeigen';
+        chev.style.transform = opening ? 'rotate(180deg)' : 'rotate(0deg)';
+      });
+    }
+
+    // Cookie banner
+    const cookieKey = 'jm_cookie_ok';
+    const cookie = document.getElementById('cookie');
+    const ok = document.getElementById('cookie-ok');
+    if(!localStorage.getItem(cookieKey)){
+      cookie.classList.remove('hidden');
+    }
+    ok.addEventListener('click', ()=>{
+      localStorage.setItem(cookieKey, '1');
+      cookie.classList.add('hidden');
+    });
+  </script>
+</body>
+</html>
